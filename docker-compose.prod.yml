@@ -1,0 +1,65 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD must be set}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      WORKFLOWX_DISABLE_DOTENV: "1"
+      ENVIRONMENT: production
+      DEBUG: "false"
+      DEV_EXPOSE_INVITATION_TOKEN: "false"
+      DEV_ALLOW_SELF_EMAIL_VERIFICATION: "false"
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL must point to an external MySQL 8.0 database}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be at least 32 bytes}
+      RATE_LIMIT_STORAGE_URI: ${RATE_LIMIT_STORAGE_URI:?RATE_LIMIT_STORAGE_URI must be configured}
+      ATTACHMENT_STORAGE_ROOT: /app/var/private/attachments
+      UVICORN_WORKERS: ${UVICORN_WORKERS:-2}
+    volumes:
+      - attachments_data:/app/var/private/attachments
+    depends_on:
+      redis:
+        condition: service_healthy
+    expose:
+      - "8000"
+    networks:
+      - internal
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${PUBLIC_HTTP_PORT:-80}:80"
+    networks:
+      - internal
+
+volumes:
+  attachments_data:
+  redis_data:
+
+networks:
+  internal:
+    driver: bridge

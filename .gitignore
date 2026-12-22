@@ -1,0 +1,40 @@
+# Python virtual environments
+venv/
+**/venv/
+venv312/
+venv_backup_312/
+**/venv*/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+!backend/.env.example
+
+# Python caches and build artifacts
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node / Frontend dependencies and build output
+node_modules/
+**/node_modules/
+frontend/dist/
+.dist/
+
+# Logs
+*.log
+
+# Private uploaded attachments
+var/private/
+backend/var/private/
+
+# Local database files and backups
+*.sql
+*.dump
+*.bak
+*.db
+*.sqlite
+*.sqlite3
