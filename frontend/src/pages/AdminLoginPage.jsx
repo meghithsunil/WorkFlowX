@@ -3,6 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { Briefcase, Building2, CheckCircle2, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { extractApiError } from "../api/client";
 import Alert from "../components/ui/Alert";
+import AuthBackdrop from "../components/ui/AuthBackdrop";
+import BrandLogo from "../components/ui/BrandLogo";
 import Button from "../components/ui/Button";
 import { useAuth } from "../context/AuthContext";
 
@@ -52,8 +54,9 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-surface-canvas px-4 py-10">
-      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 bg-surface-card rounded-2xl shadow-card-hover border border-surface-line overflow-hidden">
+    <div className="relative overflow-hidden min-h-screen flex items-center justify-center bg-surface-canvas px-4 py-10">
+      <AuthBackdrop variant="light" />
+      <div className="relative z-10 wfx-auth-card-enter w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 bg-surface-card/95 backdrop-blur-md rounded-2xl shadow-card-hover border border-surface-line overflow-hidden">
         <div className="md:col-span-5 bg-brand-ocean text-white p-6 sm:p-8 flex flex-col justify-between">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-aqua/20 border border-brand-aqua-soft/30 text-brand-aqua-soft text-xs font-medium">
@@ -61,9 +64,13 @@ export default function AdminLoginPage() {
               Organization Administration
             </div>
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-white">
-                WorkFlowX Admin Portal
-              </h2>
+              <BrandLogo
+                variant="dark"
+                size="md"
+                subtitle="Admin Portal"
+                animate
+                className="mb-3"
+              />
               <p className="mt-2 text-sm text-white/75 leading-relaxed">
                 Dedicated access for Organization Owners and authorized
                 Administrators managing members, departments, roles, and request
@@ -157,7 +164,7 @@ export default function AdminLoginPage() {
               variant="primary"
               size="lg"
               loading={submitting}
-              className="w-full"
+              className="w-full wfx-btn-sweep"
             >
               {submitting ? "Verifying Access..." : "Sign in to Admin Portal"}
             </Button>

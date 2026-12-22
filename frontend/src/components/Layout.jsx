@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import BrandLogo from "./ui/BrandLogo";
 
 const platformNavItems = [
   { to: "/platform", label: "Overview", icon: LayoutDashboard, end: true },
@@ -139,20 +140,13 @@ export default function Layout() {
 
   const renderSidebarContent = (isDrawer = false) => (
     <>
-      <div className="px-6 py-5 border-b border-brand-ocean-border flex items-center justify-between gap-2">
+      <div className="px-5 py-4 border-b border-brand-ocean-border flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span
-              className="w-2.5 h-2.5 rounded-full bg-brand-aqua shrink-0"
-              aria-hidden="true"
-            />
-            <span className="text-xl font-semibold tracking-tight text-white">
-              WorkFlowX
-            </span>
-          </div>
-          <p className="text-xs text-white/65 mt-1 truncate">
-            {PORTAL_LABELS[accessLevel] || "Employee Workspace"}
-          </p>
+          <BrandLogo
+            variant="dark"
+            size="sm"
+            subtitle={PORTAL_LABELS[accessLevel] || "Employee Workspace"}
+          />
         </div>
         {isDrawer && (
           <button
@@ -177,10 +171,10 @@ export default function Layout() {
             end={end}
             onClick={() => setMobileMenuOpen(false)}
             className={({ isActive }) =>
-              `flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors border-l-2 ${
+              `flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 border-l-2 ${
                 isActive
                   ? "bg-brand-aqua text-white border-brand-aqua-soft shadow-sm"
-                  : "text-white/75 border-transparent hover:bg-brand-ocean-hover hover:text-white"
+                  : "text-white/75 border-transparent hover:bg-brand-ocean-hover hover:text-white hover:translate-x-0.5"
               }`
             }
           >
@@ -229,14 +223,14 @@ export default function Layout() {
             type="button"
             aria-label="Close navigation menu"
             onClick={() => setMobileMenuOpen(false)}
-            className="fixed inset-0 bg-brand-ocean/60 cursor-default"
+            className="wfx-backdrop-enter fixed inset-0 bg-brand-ocean/60 cursor-default"
           />
           <aside
             id="mobile-navigation-drawer"
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
-            className="relative z-10 w-64 max-w-[85vw] bg-brand-ocean text-white flex flex-col shadow-xl"
+            className="wfx-drawer-enter relative z-10 w-64 max-w-[85vw] bg-brand-ocean text-white flex flex-col shadow-xl"
           >
             {renderSidebarContent(true)}
           </aside>
@@ -304,7 +298,7 @@ export default function Layout() {
             >
               <Bell className="w-5 h-5" />
               {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold rounded-full bg-brand-aqua text-white border border-white tabular-nums">
+                <span className="wfx-unread-pulse absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold rounded-full bg-brand-aqua text-white border border-white tabular-nums">
                   {unreadCount}
                 </span>
               )}
@@ -313,7 +307,9 @@ export default function Layout() {
         </header>
 
         <main className="flex-1 min-w-0 p-4 sm:p-6 overflow-auto">
-          <Outlet />
+          <div key={location.pathname} className="wfx-page-enter">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

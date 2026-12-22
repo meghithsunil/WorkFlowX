@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Briefcase, Building2, Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
+import { Briefcase, Building2, Eye, EyeOff, Lock } from "lucide-react";
 import { extractApiError } from "../api/client";
+import AuthBackdrop from "../components/ui/AuthBackdrop";
+import BrandLogo from "../components/ui/BrandLogo";
 import Button from "../components/ui/Button";
 import { useAuth } from "../context/AuthContext";
 
@@ -44,20 +46,14 @@ export default function SuperAdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-brand-ocean px-4 py-10">
-      <div className="w-full max-w-md bg-brand-ocean-hover rounded-2xl shadow-2xl border border-brand-ocean-border p-6 sm:p-8">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="p-2.5 rounded-xl bg-brand-aqua-soft/15 border border-brand-aqua-soft/40 text-brand-aqua-soft shrink-0">
-            <ShieldCheck className="w-6 h-6" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-aqua-soft">
-              WorkFlowX &middot; Restricted Console
-            </p>
-            <h1 className="text-xl font-semibold text-white">
-              Super Admin Login
-            </h1>
-          </div>
+    <div className="relative overflow-hidden min-h-screen flex items-center justify-center bg-brand-ocean px-4 py-10">
+      <AuthBackdrop variant="dark" />
+      <div className="relative z-10 wfx-auth-card-enter w-full max-w-md bg-brand-ocean-hover/95 backdrop-blur-md rounded-2xl shadow-2xl border border-brand-ocean-border p-6 sm:p-8">
+        <div className="mb-6">
+          <BrandLogo variant="dark" size="md" subtitle="Restricted Console" animate />
+          <h1 className="text-xl font-semibold text-white mt-4">
+            Super Admin Login
+          </h1>
         </div>
 
         <div className="mb-5 p-3 rounded-lg bg-brand-ocean border border-brand-ocean-border flex items-start gap-2.5 text-xs text-white/80">
@@ -129,7 +125,7 @@ export default function SuperAdminLoginPage() {
             variant="accent"
             size="lg"
             loading={submitting}
-            className="w-full font-semibold"
+            className="w-full font-semibold wfx-btn-sweep"
           >
             {submitting ? "Verifying Credentials..." : "Enter Platform Console"}
           </Button>

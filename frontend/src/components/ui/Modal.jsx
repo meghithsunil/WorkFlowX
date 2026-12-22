@@ -38,10 +38,10 @@ export default function Modal({
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
-      className="fixed inset-0 z-50 bg-brand-ocean/55 flex items-center justify-center p-4"
+      className="wfx-backdrop-enter fixed inset-0 z-50 bg-brand-ocean/55 flex items-center justify-center p-4"
     >
       <div
-        className={`w-full ${maxWidth} max-h-[90dvh] flex flex-col bg-surface-card rounded-xl border border-surface-line shadow-xl overflow-hidden`}
+        className={`wfx-modal-enter w-full ${maxWidth} max-h-[90dvh] flex flex-col bg-surface-card rounded-xl border border-surface-line shadow-xl overflow-hidden`}
       >
         <div className="px-5 sm:px-6 py-4 border-b border-surface-line flex items-center justify-between gap-3 shrink-0">
           <h2

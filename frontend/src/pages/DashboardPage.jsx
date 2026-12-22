@@ -247,12 +247,32 @@ export default function DashboardPage() {
       {error && <Alert variant="warning">{error}</Alert>}
 
       {loading ? (
-        <Card className="p-6 text-sm text-ink-muted">
-          Loading dashboard analytics...
-        </Card>
+        <div className="space-y-6" aria-busy="true" aria-label="Loading dashboard">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[0, 1, 2, 3].map((i) => (
+              <Card key={i} className="p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="wfx-skeleton h-4 w-24" />
+                  <div className="wfx-skeleton h-8 w-8" />
+                </div>
+                <div className="wfx-skeleton h-8 w-16" />
+              </Card>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <Card className="p-5 space-y-3">
+              <div className="wfx-skeleton h-4 w-40" />
+              <div className="wfx-skeleton h-32 w-full" />
+            </Card>
+            <Card className="p-5 space-y-3">
+              <div className="wfx-skeleton h-4 w-40" />
+              <div className="wfx-skeleton h-32 w-full" />
+            </Card>
+          </div>
+        </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="wfx-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
               to="/requests"
               title={
@@ -302,7 +322,7 @@ export default function DashboardPage() {
           </div>
 
           {showResourceCards && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+            <div className="wfx-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
               {orgCounts.members !== null && orgCounts.members !== undefined && (
                 <StatCard
                   to="/employees-access"
@@ -493,7 +513,7 @@ function StatCard({ to, title, value, icon: Icon, tone }) {
   return (
     <Link
       to={to}
-      className="bg-surface-card rounded-xl border border-surface-line shadow-card p-5 hover:border-brand-aqua hover:shadow-card-hover transition-all min-w-0 block"
+      className="wfx-card-interactive bg-surface-card rounded-xl border border-surface-line shadow-card p-5 min-w-0 block"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-medium text-ink-muted">{title}</span>

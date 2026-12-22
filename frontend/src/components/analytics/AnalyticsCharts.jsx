@@ -40,7 +40,7 @@ export function StatusDistributionChart({
   const total = items.reduce((sum, item) => sum + (Number(item.value) || 0), 0);
 
   return (
-    <Card className="p-4 sm:p-5 space-y-4 min-w-0">
+    <Card className="wfx-page-enter p-4 sm:p-5 space-y-4 min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-sm font-semibold text-ink">{title}</h2>
         <span className="text-xs text-ink-muted">
@@ -119,7 +119,7 @@ export function HorizontalBarChart({
   const maxVal = items.reduce((m, item) => Math.max(m, Number(item.total) || 0), 0);
 
   return (
-    <Card className="p-4 sm:p-5 space-y-4 min-w-0">
+    <Card className="wfx-page-enter p-4 sm:p-5 space-y-4 min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-sm font-semibold text-ink">{title}</h2>
         {subtitle && <span className="text-xs text-ink-muted">{subtitle}</span>}

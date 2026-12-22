@@ -108,12 +108,29 @@ export default function PlatformOverviewPage() {
       {error && <Alert variant="error">{error}</Alert>}
 
       {loading ? (
-        <Card className="p-8 text-center text-sm text-ink-muted">
-          Loading platform analytics...
-        </Card>
+        <div className="space-y-6" aria-busy="true" aria-label="Loading platform analytics">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <Card key={i} className="p-4 space-y-2.5">
+                <div className="wfx-skeleton h-3.5 w-24" />
+                <div className="wfx-skeleton h-7 w-14" />
+              </Card>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <Card className="p-5 space-y-3">
+              <div className="wfx-skeleton h-4 w-40" />
+              <div className="wfx-skeleton h-32 w-full" />
+            </Card>
+            <Card className="p-5 space-y-3">
+              <div className="wfx-skeleton h-4 w-40" />
+              <div className="wfx-skeleton h-32 w-full" />
+            </Card>
+          </div>
+        </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+          <div className="wfx-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             <SummaryCard
               title="Total Organizations"
               value={analytics?.total_organizations ?? 0}
@@ -322,7 +339,7 @@ export default function PlatformOverviewPage() {
 
 function SummaryCard({ title, value, icon: Icon, tone }) {
   return (
-    <Card className="p-4 flex items-center justify-between gap-2 min-w-0">
+    <Card className="wfx-card-interactive p-4 flex items-center justify-between gap-2 min-w-0">
       <div className="min-w-0">
         <p className="text-xs font-medium text-ink-muted">{title}</p>
         <p className="text-2xl font-semibold text-ink mt-1 tabular-nums">

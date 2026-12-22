@@ -7,7 +7,7 @@ export default function EmptyState({
 }) {
   return (
     <div
-      className={`p-8 text-center flex flex-col items-center justify-center gap-2 ${className}`}
+      className={`wfx-page-enter p-8 text-center flex flex-col items-center justify-center gap-2 ${className}`}
     >
       {Icon && (
         <div className="w-10 h-10 rounded-full bg-brand-aqua-soft text-brand-ocean flex items-center justify-center mb-1">

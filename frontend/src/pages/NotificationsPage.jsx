@@ -105,7 +105,17 @@ export default function NotificationsPage() {
 
       <Card className="divide-y divide-surface-line overflow-hidden">
         {loading ? (
-          <p className="p-5 text-sm text-ink-muted">Loading notifications...</p>
+          <div className="divide-y divide-surface-line" aria-busy="true" aria-label="Loading notifications">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="p-4 sm:p-5 flex items-start gap-3">
+                <div className="wfx-skeleton h-8 w-8 shrink-0" />
+                <div className="flex-1 space-y-2">
+                  <div className="wfx-skeleton h-4 w-48" />
+                  <div className="wfx-skeleton h-3.5 w-full max-w-md" />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : items.length === 0 ? (
           <EmptyState
             icon={Bell}
@@ -118,7 +128,7 @@ export default function NotificationsPage() {
             return (
               <div
                 key={item.id}
-                className={`p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 transition-colors ${
+                className={`p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 transition-all duration-200 ${
                   isUnread
                     ? "bg-brand-aqua-tint border-l-4 border-l-brand-aqua"
                     : "bg-surface-card hover:bg-surface-canvas/60"
@@ -136,6 +146,12 @@ export default function NotificationsPage() {
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
+                      {isUnread && (
+                        <span
+                          className="wfx-unread-pulse w-2 h-2 rounded-full bg-brand-aqua shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
                       <span className="text-sm font-semibold text-ink break-words">
                         {item.title}
                       </span>

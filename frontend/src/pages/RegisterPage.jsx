@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, UserPlus } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { extractApiError } from "../api/client";
 import Alert from "../components/ui/Alert";
+import AuthBackdrop from "../components/ui/AuthBackdrop";
+import BrandLogo from "../components/ui/BrandLogo";
 import Button from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { useAuth } from "../context/AuthContext";
@@ -32,21 +34,14 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-surface-canvas px-4 py-10">
-      <Card className="w-full max-w-md p-6 sm:p-8 shadow-card-hover">
-        <div className="flex items-center gap-3 mb-5">
-          <div className="p-2.5 rounded-xl bg-brand-aqua text-white shadow-sm shrink-0">
-            <UserPlus className="w-5 h-5" />
-          </div>
-          <div className="min-w-0">
-            <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-brand-aqua-hover">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand-ocean" aria-hidden="true" />
-              WorkFlowX
-            </p>
-            <h1 className="text-xl font-semibold text-ink">
-              Create WorkFlowX Account
-            </h1>
-          </div>
+    <div className="relative overflow-hidden min-h-screen flex items-center justify-center bg-surface-canvas px-4 py-10">
+      <AuthBackdrop variant="light" />
+      <Card className="relative z-10 wfx-auth-card-enter w-full max-w-md p-6 sm:p-8 bg-white/95 backdrop-blur-md shadow-card-hover">
+        <div className="mb-5">
+          <BrandLogo variant="light" size="md" animate />
+          <h1 className="text-xl font-semibold text-ink mt-4">
+            Create WorkFlowX Account
+          </h1>
         </div>
 
         <p className="text-xs text-ink-muted mb-5">
@@ -121,7 +116,7 @@ export default function RegisterPage() {
             variant="primary"
             size="lg"
             loading={submitting}
-            className="w-full"
+            className="w-full wfx-btn-sweep"
           >
             {submitting ? "Creating account..." : "Create account"}
           </Button>
