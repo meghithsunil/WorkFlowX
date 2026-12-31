@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Briefcase, Building2, Eye, EyeOff, Lock } from "lucide-react";
 import { extractApiError } from "../api/client";
-import AuthBackdrop from "../components/ui/AuthBackdrop";
 import BrandLogo from "../components/ui/BrandLogo";
 import Button from "../components/ui/Button";
+import VantaBackground from "../components/ui/VantaBackground";
 import { useAuth } from "../context/AuthContext";
 
 export default function SuperAdminLoginPage() {
@@ -46,8 +46,8 @@ export default function SuperAdminLoginPage() {
   };
 
   return (
-    <div className="relative overflow-hidden min-h-screen flex items-center justify-center bg-brand-ocean px-4 py-10">
-      <AuthBackdrop variant="dark" />
+    <div className="relative overflow-hidden min-h-screen flex items-center justify-center bg-[#07192f] px-4 py-10">
+      <VantaBackground />
       <div className="relative z-10 wfx-auth-card-enter w-full max-w-md bg-brand-ocean-hover/95 backdrop-blur-md rounded-2xl shadow-2xl border border-brand-ocean-border p-6 sm:p-8">
         <div className="mb-6">
           <BrandLogo variant="dark" size="md" subtitle="Restricted Console" animate />

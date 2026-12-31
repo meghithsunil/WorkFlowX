@@ -3,10 +3,10 @@ import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import { extractApiError } from "../api/client";
 import Alert from "../components/ui/Alert";
-import AuthBackdrop from "../components/ui/AuthBackdrop";
 import BrandLogo from "../components/ui/BrandLogo";
 import Button from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
+import VantaBackground from "../components/ui/VantaBackground";
 import { useAuth } from "../context/AuthContext";
 
 export default function RegisterPage() {
@@ -34,9 +34,9 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="relative overflow-hidden min-h-screen flex items-center justify-center bg-surface-canvas px-4 py-10">
-      <AuthBackdrop variant="light" />
-      <Card className="relative z-10 wfx-auth-card-enter w-full max-w-md p-6 sm:p-8 bg-white/95 backdrop-blur-md shadow-card-hover">
+    <div className="relative overflow-hidden min-h-screen flex items-center justify-center bg-[#07192f] px-4 py-10">
+      <VantaBackground />
+      <Card className="relative z-10 wfx-auth-card-enter w-full max-w-md p-6 sm:p-8 bg-white/95 backdrop-blur-md shadow-2xl">
         <div className="mb-5">
           <BrandLogo variant="light" size="md" animate />
           <h1 className="text-xl font-semibold text-ink mt-4">

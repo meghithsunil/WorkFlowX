@@ -27,6 +27,9 @@ frontend/dist/
 # Logs
 *.log
 
+# Local developer startup scripts
+*.local.ps1
+
 # Private uploaded attachments
 var/private/
 backend/var/private/
